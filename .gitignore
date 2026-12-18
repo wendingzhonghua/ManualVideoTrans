@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+python_broken_*/
+vendor/ffmpeg/ffmpeg.exe
+_runtime_download.tar.gz
+_runtime_extract/
+*.mvtproj
+*.sqlite3
+output/
+dist/
+build/

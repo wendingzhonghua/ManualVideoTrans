@@ -1,0 +1,2 @@
+"""ManualVideoTrans desktop application."""
+

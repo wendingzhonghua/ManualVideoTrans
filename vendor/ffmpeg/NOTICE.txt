@@ -1,0 +1,11 @@
+Bundled executable: FFmpeg 7.1.1 full build (Gyan.dev)
+Origin: https://www.gyan.dev/ffmpeg/builds/
+Project: https://ffmpeg.org/
+
+This build was configured with --enable-gpl and --enable-version3 and includes
+GPL components such as libx264. It is distributed under GPL-3.0-or-later.
+
+The executable is invoked as a separate process by ManualVideoTrans. This
+notice is not a substitute for the corresponding source code. Anyone
+redistributing this binary must also meet the applicable GPL source and notice
+requirements for FFmpeg and the included third-party components.

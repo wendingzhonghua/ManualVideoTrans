@@ -1,0 +1,691 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1440</width>
+    <height>920</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Video Trans 视频翻译工作台</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout">
+    <property name="spacing">
+     <number>4</number>
+    </property>
+    <property name="leftMargin">
+     <number>22</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>22</number>
+    </property>
+    <property name="bottomMargin">
+     <number>16</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="draftToolbarLayout">
+      <property name="spacing">
+       <number>6</number>
+      </property>
+      <item>
+       <widget class="QPushButton" name="openProjectButton">
+        <property name="text">
+         <string>打开草稿</string>
+        </property>
+        <property name="styleRole">
+         <string>headerButton</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="saveProjectButton">
+        <property name="text">
+         <string>保存草稿</string>
+        </property>
+        <property name="styleRole">
+         <string>headerButton</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="autoSaveDraftCheck">
+        <property name="toolTip">
+         <string>每 60 秒自动保存草稿到本机草稿目录</string>
+        </property>
+        <property name="text">
+         <string>自动保存草稿</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="undoButton">
+        <property name="text">
+         <string>撤销</string>
+        </property>
+        <property name="actionId">
+         <string>undo</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="redoButton">
+        <property name="text">
+         <string>恢复</string>
+        </property>
+        <property name="actionId">
+         <string>redo</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="hardwareAcceleration">
+        <property name="toolTip">
+         <string>OCR 优先尝试 DirectML，视频导出自动检测 NVIDIA、Intel 或 AMD 编码器；硬件或驱动不可用、处理失败时自动回退到 CPU。</string>
+        </property>
+        <property name="text">
+         <string>启用硬件加速</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="ocrModelLabel">
+        <property name="text">
+         <string>OCR模型</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="ocrModelCombo">
+        <property name="toolTip">
+         <string>自定义识别模型需兼容 RapidOCR PP-OCRv4，并使用内置字符字典</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>内置中英模型</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>选择自定义 ONNX 模型…</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <spacer name="draftToolbarSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="settingsButton">
+        <property name="text">
+         <string>设置</string>
+        </property>
+        <property name="styleRole">
+         <string>headerButton</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="progressStatusLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QProgressBar" name="progress">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="value">
+         <number>0</number>
+        </property>
+        <property name="textVisible">
+         <bool>true</bool>
+        </property>
+        <property name="format">
+         <string>%p%</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="statusText">
+        <property name="text">
+         <string/>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignVCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QSplitter" name="videoSplitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
+      <widget class="QWidget" name="sourcePanel">
+       <property name="styleRole">
+        <string>videoPanel</string>
+       </property>
+       <layout class="QVBoxLayout" name="sourcePanelLayout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <property name="leftMargin">
+         <number>13</number>
+        </property>
+        <property name="topMargin">
+         <number>12</number>
+        </property>
+        <property name="rightMargin">
+         <number>13</number>
+        </property>
+        <property name="bottomMargin">
+         <number>13</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="sourcePanelHeaderLayout">
+          <property name="spacing">
+           <number>9</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="sourcePanelTitle">
+            <property name="text">
+             <string>原视频</string>
+            </property>
+            <property name="styleRole">
+             <string>panelTitle</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="sourcePanelHint">
+            <property name="text">
+             <string>播放、定位并框选区域</string>
+            </property>
+            <property name="styleRole">
+             <string>hint</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sourcePanelHeaderSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="VideoCanvas" name="sourceCanvas"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="previewPanel">
+       <property name="styleRole">
+        <string>videoPanel</string>
+       </property>
+       <layout class="QVBoxLayout" name="previewPanelLayout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <property name="leftMargin">
+         <number>13</number>
+        </property>
+        <property name="topMargin">
+         <number>12</number>
+        </property>
+        <property name="rightMargin">
+         <number>13</number>
+        </property>
+        <property name="bottomMargin">
+         <number>13</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="previewPanelHeaderLayout">
+          <property name="spacing">
+           <number>9</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="previewPanelTitle">
+            <property name="text">
+             <string>处理预览</string>
+            </property>
+            <property name="styleRole">
+             <string>panelTitle</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="previewPanelHint">
+            <property name="text">
+             <string>当前时间点的译文覆盖效果</string>
+            </property>
+            <property name="styleRole">
+             <string>hint</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="previewPanelHeaderSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="VideoCanvas" name="previewCanvas"/>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="timelineHeaderLayout">
+      <property name="spacing">
+       <number>9</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="timelineTitle">
+        <property name="toolTip">
+         <string>拖动定位 · Ctrl+滚轮缩放 · 普通滚轮横向平移 · 中键拖动</string>
+        </property>
+        <property name="text">
+         <string>时间轴</string>
+        </property>
+        <property name="styleRole">
+         <string>sectionTitle</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="playButton">
+        <property name="text">
+         <string>▶ 播放</string>
+        </property>
+        <property name="objectName">
+         <string>playButton</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="speedCombo">
+        <property name="currentIndex">
+         <number>2</number>
+        </property>
+        <item>
+         <property name="text">
+          <string>0.5×</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>0.75×</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>1×</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>1.25×</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>1.5×</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2×</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="timeLabel">
+        <property name="minimumSize">
+         <size>
+          <width>116</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>00:00 / 00:00</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="zoomLabel">
+        <property name="text">
+         <string>缩放</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSlider" name="zoomSlider">
+        <property name="maximumSize">
+         <size>
+          <width>170</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>40</number>
+        </property>
+        <property name="value">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="timelineHeaderSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>24</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="glossaryButton">
+        <property name="text">
+         <string>关键术语</string>
+        </property>
+        <property name="styleRole">
+         <string>headerButton</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="openVideoButton">
+        <property name="text">
+         <string>打开视频</string>
+        </property>
+        <property name="styleRole">
+         <string>headerButton</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportButton">
+        <property name="text">
+         <string>导出视频</string>
+        </property>
+        <property name="actionId">
+         <string>export</string>
+        </property>
+        <property name="role">
+         <string>export</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="TimelineWidget" name="timelineWidget"/>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="maskAndOverlayLayout">
+      <property name="spacing">
+       <number>7</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="removalMaskLabel">
+        <property name="text">
+         <string>文字处理方式</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="removalMaskCombo">
+        <item>
+         <property name="text">
+          <string>按字块填充</string>
+         </property>
+         <property name="userData">
+          <string>word_block</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>按字符填充</string>
+         </property>
+         <property name="userData">
+          <string>character</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="fillAlgorithmLabel">
+        <property name="text">
+         <string>填充颜色推算</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="fillAlgorithmCombo">
+        <item>
+         <property name="text">
+          <string>仅单帧邻近修复</string>
+         </property>
+         <property name="userData">
+          <string>local</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>优先前后干净帧</string>
+         </property>
+         <property name="userData">
+          <string>scene_frame</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>纯色填充</string>
+         </property>
+         <property name="userData">
+          <string>textbox_fill</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="manualOverlayButton">
+        <property name="text">
+         <string>手动覆盖</string>
+        </property>
+        <property name="actionId">
+         <string>manual_overlay</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="excludeRegionButton">
+        <property name="text">
+         <string>忽略区域选择</string>
+        </property>
+        <property name="actionId">
+         <string>exclude_region</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="clearRegionButton">
+        <property name="text">
+         <string>清除忽略选择</string>
+        </property>
+        <property name="actionId">
+         <string>clear_region</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="clearAllButton">
+        <property name="text">
+         <string>清除全部忽略</string>
+        </property>
+        <property name="actionId">
+         <string>clear_all</string>
+        </property>
+        <property name="role">
+         <string>danger</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="mouseModeButton">
+        <property name="text">
+         <string>鼠标</string>
+        </property>
+        <property name="actionId">
+         <string>mouse_mode</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="maskAndOverlaySpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>24</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="translationActionsLayout">
+      <property name="spacing">
+       <number>7</number>
+      </property>
+      <item>
+       <widget class="QPushButton" name="startTranslationButton">
+        <property name="text">
+         <string>开始翻译</string>
+        </property>
+        <property name="actionId">
+         <string>start_translation</string>
+        </property>
+        <property name="role">
+         <string>primary</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="endTranslationButton">
+        <property name="text">
+         <string>结束翻译</string>
+        </property>
+        <property name="actionId">
+         <string>end_translation</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="endAndStartButton">
+        <property name="text">
+         <string>结束并开始</string>
+        </property>
+        <property name="actionId">
+         <string>end_and_start</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="translationActionsSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>24</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar">
+   <property name="sizeGripEnabled">
+    <bool>false</bool>
+   </property>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>VideoCanvas</class>
+   <extends>QWidget</extends>
+   <header>manual_video_trans.canvas</header>
+  </customwidget>
+  <customwidget>
+   <class>TimelineWidget</class>
+   <extends>QWidget</extends>
+   <header>manual_video_trans.timeline</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
